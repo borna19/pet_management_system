@@ -72,7 +72,7 @@ Pet-Management-System/
 
 ### 1. Clone the Repository
 
-git clone https://github.com/yourusername/pet-management-system.git
+git clone https://github.com/borna19/pet_management_system.git
 
 cd pet-management-system
 
