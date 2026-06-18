@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}The Journey Begins - Pawly{% endblock %}
+
+{% block content %}
+<div class="journey-page overflow-hidden">
+    <!-- 1. Immersive Cinematic Header -->
+    <section class="cinematic-hero d-flex align-items-center justify-content-center text-center text-white position-relative">
+        <!-- Animated Background Blur -->
+        <div class="overlay-gradient"></div>
+        <div class="hero-bg-zoom">
+            <img src="{{ pet.image_url }}" class="hero-bg-img" alt="bg">
+        </div>
+
+        <div class="content-wrapper position-relative z-3" data-aos="zoom-out" data-aos-duration="2000">
+            <!-- Floating Pet Avatar -->
+            <div class="pet-avatar-container mb-5 mx-auto">
+                <div class="avatar-ring"></div>
+                <div class="avatar-ring-outer"></div>
+                <div class="pet-circle-avatar shadow-2xl">
+                    <img src="{{ pet.image_url }}" alt="{{ pet.name }}">
+                </div>
+            </div>
+
+            <h1 class="display-1 serif mb-3 tracking-in-expand">Hello, Friend!</h1>
+            <p class="fs-4 italic-orange mb-5 opacity-90">"I've been waiting for someone like you." — {{ pet.name }}</p>
+
+            <div class="scroll-prompt animate__animated animate__fadeInUp animate__delay-2s">
+                <span class="text-uppercase ls-2 small fw-bold">Start Our Story</span>
+                <div class="mouse-icon mt-3">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Phase 01: Compatibility -->
+    <section class="py-section bg-white position-relative">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="premium-label mb-3">Phase 01</div>
+                    <h2 class="serif display-4 mb-4">Are we the <span class="italic-orange">Perfect Match?</span></h2>
+                    <p class="text-muted fs-5 mb-5 lh-lg">Adopting a {{ pet.category }} is a heart-centered 10-15 year commitment. Let's ensure our lives and rhythms are perfectly synchronized.</p>
+
+                    <div class="match-checklist-premium">
+                        <div class="match-item p-4 rounded-4 mb-3 border shadow-sm transition-hover">
+                            <div class="d-flex">
+                                <div class="icon-circle bg-soft-orange text-primary me-3"><i class="fas fa-home"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Space to Roam</h5>
+                                    <p class="small text-muted mb-0">Do you have a safe, cozy corner for me to play and stretch?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="match-item p-4 rounded-4 mb-3 border shadow-sm transition-hover">
+                            <div class="d-flex">
+                                <div class="icon-circle bg-soft-orange text-primary me-3"><i class="fas fa-clock"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Time for Cuddles</h5>
+                                    <p class="small text-muted mb-0">I need daily attention and warmth. Are you ready for the love?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="compatibility-dashboard p-5 rounded-5 shadow-2xl text-center position-relative overflow-hidden border">
+                        <div class="dashboard-glow"></div>
+                        <h4 class="serif mb-4">AI Compatibility Check</h4>
+
+                        <!-- Premium Match Meter -->
+                        <div class="match-meter-wrapper mx-auto mb-5">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle class="progress-ring__circle_bg" stroke="#fdf4f0" stroke-width="12" fill="transparent" r="80" cx="100" cy="100"/>
+                                <circle class="progress-ring__circle" stroke="var(--primary)" stroke-width="12" stroke-dasharray="502.65" stroke-dashoffset="75" fill="transparent" r="80" cx="100" cy="100"/>
+                            </svg>
+                            <div class="match-percent">
+                                <h2 class="mb-0 serif">85%</h2>
+                                <small>Match</small>
+                            </div>
+                        </div>
+
+                        <p class="text-muted px-4 mb-4">Based on your interests, you and {{ pet.name }} have a high probability of a lifelong bond!</p>
+                        <button class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg w-100 py-3 fw-bold" id="readyBtn">I'm Ready for This!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Phase 02: Checklist -->
+    <section class="py-section bg-soft-orange">
+        <div class="container text-center">
+            <span class="section-tag mb-3" data-aos="fade-up">Phase 02</span>
+            <h2 class="serif display-5 mb-5" data-aos="fade-up">My First Day <span class="italic-orange">Checklist</span></h2>
+            <div class="row g-4">
+                {% set items = [
+                    {'icon': 'fas fa-utensils', 'title': 'Nutrition Bowl', 'desc': 'Fresh food & water'},
+                    {'icon': 'fas fa-bed', 'title': 'Cozy Corner', 'desc': 'A soft bed for naps'},
+                    {'icon': 'fas fa-football-ball', 'title': 'Play Toys', 'desc': 'To keep me active'},
+                    {'icon': 'fas fa-heart', 'title': 'Unlimited Love', 'desc': 'The most vital part'}
+                ] %}
+                {% for item in items %}
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 100 }}">
+                    <div class="checklist-card-premium p-4 rounded-5 bg-white shadow-sm border-0 h-100">
+                        <div class="check-icon-box bg-soft-orange text-primary mb-3 mx-auto">
+                            <i class="{{ item.icon }}"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">{{ item.title }}</h5>
+                        <p class="small text-muted mb-0">{{ item.desc }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Final Official Transition -->
+    <section class="py-section bg-white text-center pb-5 mb-5">
+        <div class="container" data-aos="fade-up">
+            <div class="final-cta-card rounded-5 p-5 bg-primary text-white shadow-2xl position-relative overflow-hidden">
+                <div class="final-bg-decoration"></div>
+                <h2 class="serif display-4 mb-3">Make it Official?</h2>
+                <p class="fs-5 opacity-90 mb-5 mx-auto" style="max-width: 600px;">If your heart is set, let's complete the official adoption papers to start your lives together.</p>
+                <a href="{{ url_for('apply_form', pet_id=pet.id) }}" class="btn btn-white btn-lg rounded-pill px-5 py-3 fw-bold shadow-xl transition-hover">
+                    Fill Adoption Papers <i class="fas fa-file-signature ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    /* Cinematic Hero */
+    .cinematic-hero { height: 100vh; background: #2D1B18; }
+    .hero-bg-zoom { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; }
+    .hero-bg-img { width: 100%; height: 100%; object-fit: cover; filter: blur(15px) brightness(0.5); transform: scale(1.1); animation: subtleZoom 20s infinite alternate; }
+
+    .pet-avatar-container { position: relative; width: 220px; height: 220px; }
+    .pet-circle-avatar { width: 220px; height: 220px; border-radius: 50%; border: 6px solid white; position: relative; z-index: 3; overflow: hidden; }
+    .pet-circle-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .avatar-ring { position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px; border: 2px dashed rgba(255,255,255,0.4); border-radius: 50%; animation: rotateRing 15s linear infinite; }
+    .avatar-ring-outer { position: absolute; top: -25px; left: -25px; right: -25px; bottom: -25px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; }
+
+    /* Match Meter */
+    .match-meter-wrapper { position: relative; width: 200px; height: 200px; }
+    .match-percent { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .progress-ring__circle { transition: 0.35s stroke-dashoffset; transform: rotate(-90deg); transform-origin: 50% 50%; }
+
+    /* Visual Components */
+    .icon-circle { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .check-icon-box { width: 60px; height: 60px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+    .premium-label { display: inline-block; padding: 5px 15px; background: var(--secondary); color: var(--primary); border-radius: 50px; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    .mouse-icon { width: 24px; height: 40px; border: 2px solid white; border-radius: 20px; position: relative; margin: 0 auto; }
+    .mouse-icon .wheel { width: 4px; height: 8px; background: white; border-radius: 2px; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); animation: mouseWheel 2s infinite; }
+
+    /* Button/Card Overrides */
+    .btn-white { background: white; color: var(--primary); border: none; }
+    .btn-white:hover { background: var(--secondary); color: var(--text-primary); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+
+    @keyframes subtleZoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+    @keyframes rotateRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes mouseWheel { 0% { top: 8px; opacity: 1; } 100% { top: 25px; opacity: 0; } }
+</style>
+{% endblock %}

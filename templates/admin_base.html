@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid pt-5 mt-4">
+    <div class="row">
+        <!-- Persistent Side Navigation -->
+        <div class="col-lg-3 col-xl-2 px-0 bg-white shadow-sm border-end min-vh-100 d-none d-lg-block">
+            <div class="sidebar-sticky pt-4">
+                <nav class="sidebar-nav px-3">
+                    <p class="nav-heading text-uppercase smaller fw-bold ls-1 text-muted mb-3 px-3">Main Menu</p>
+                    <a href="{{ url_for('admin_dashboard') }}" class="nav-item {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+                        <i class="fas fa-th-large"></i> <span>Dashboard</span>
+                    </a>
+                    <a href="{{ url_for('pet_inventory') }}" class="nav-item {% if request.endpoint == 'pet_inventory' %}active{% endif %}">
+                        <i class="fas fa-dog"></i> <span>Pet Inventory</span>
+                    </a>
+                    <a href="{{ url_for('view_applications') }}" class="nav-item {% if request.endpoint == 'view_applications' %}active{% endif %}">
+                        <i class="fas fa-file-signature"></i> <span>Applications</span>
+                        {% if pending_apps and pending_apps > 0 %}
+                            <span class="badge bg-primary rounded-pill ms-auto small">{{ pending_apps }}</span>
+                        {% endif %}
+                    </a>
+
+                    <p class="nav-heading text-uppercase smaller fw-bold ls-1 text-muted mt-4 mb-3 px-3">Management</p>
+                    <a href="{{ url_for('manage_users') }}" class="nav-item {% if request.endpoint == 'manage_users' %}active{% endif %}"><i class="fas fa-users-cog"></i> <span>Users Management</span></a>
+                    <a href="{{ url_for('manage_payments') }}" class="nav-item {% if request.endpoint == 'manage_payments' %}active{% endif %}"><i class="fas fa-wallet"></i> <span>Payments & Donations</span></a>
+                    <a href="{{ url_for('manage_categories') }}" class="nav-item {% if request.endpoint == 'manage_categories' %}active{% endif %}"><i class="fas fa-layer-group"></i> <span>Categories</span></a>
+                    <a href="#" class="nav-item"><i class="fas fa-comment-heart"></i> <span>Testimonials</span></a>
+
+                    <p class="nav-heading text-uppercase smaller fw-bold ls-1 text-muted mt-4 mb-3 px-3">System</p>
+                    <a href="#" class="nav-item"><i class="fas fa-chart-line"></i> <span>Analytics</span></a>
+                    <a href="#" class="nav-item"><i class="fas fa-cog"></i> <span>Settings</span></a>
+                    <a href="{{ url_for('logout') }}" class="nav-item text-danger mt-3"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Dynamic Main Content Area -->
+        <div class="col-lg-9 col-xl-10 ms-sm-auto px-md-4 py-5 bg-light-subtle">
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .ls-1 { letter-spacing: 1px; }
+    .nav-item {
+        display: flex; align-items: center; padding: 12px 20px;
+        color: #4b4b4b; text-decoration: none; font-weight: 600;
+        font-size: 0.9rem; margin-bottom: 4px; border-radius: 12px; transition: 0.2s;
+    }
+    .nav-item i { width: 25px; margin-right: 12px; font-size: 1.1rem; opacity: 0.6; }
+    .nav-item:hover { background: #fff5f2; color: var(--primary); }
+    .nav-item.active { background: var(--secondary); color: var(--primary); }
+    .nav-item.active i { opacity: 1; }
+</style>
+{% endblock %}

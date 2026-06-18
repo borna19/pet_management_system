@@ -1,0 +1,62 @@
+{% extends 'admin_base.html' %}
+
+{% block admin_content %}
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-5" data-aos="fade-down">
+        <div>
+            <span class="section-tag">Internal Inventory</span>
+            <h1 class="serif display-5">Pet <span class="italic-orange">Management</span></h1>
+        </div>
+        <a href="{{ url_for('add_pet') }}" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">
+            <i class="fas fa-plus me-2"></i> Add New Entry
+        </a>
+    </div>
+
+    <!-- Inventory Grid/Table -->
+    <div class="glass-panel p-4 rounded-5 border-0 shadow-sm bg-white" data-aos="fade-up">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle custom-admin-table">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Pet</th>
+                        <th>Breed & Category</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if all_pets %}
+                        {% for pet in all_pets %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="{{ pet.image_url }}" class="rounded-3 me-3" width="50" height="50" style="object-fit: cover;">
+                                    <h6 class="fw-bold mb-0 text-dark">{{ pet.name }}</h6>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold">{{ pet.breed }}</div>
+                                <small class="text-muted text-uppercase smaller">{{ pet.category }}</small>
+                            </td>
+                            <td><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> {{ pet.location }}</small></td>
+                            <td>
+                                <span class="badge rounded-pill px-3 py-2
+                                    {% if pet.status == 'Available' %}bg-success-subtle text-success
+                                    {% elif pet.status == 'Adopted' %}bg-danger-subtle text-danger
+                                    {% else %}bg-warning-subtle text-warning{% endif %}">
+                                    {{ pet.status }}
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light rounded-circle me-1" title="Edit"><i class="fas fa-edit text-primary"></i></button>
+                                <button class="btn btn-sm btn-light rounded-circle" title="Mark Adopted"><i class="fas fa-heart text-danger"></i></button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

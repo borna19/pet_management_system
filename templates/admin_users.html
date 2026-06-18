@@ -1,0 +1,64 @@
+{% extends 'admin_base.html' %}
+
+{% block admin_content %}
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-5" data-aos="fade-down">
+        <div>
+            <span class="section-tag">Community Management</span>
+            <h1 class="serif display-5">User <span class="italic-orange">Accounts</span></h1>
+        </div>
+        <div class="stats-mini p-3 bg-white rounded-4 shadow-sm border text-center" style="min-width: 120px;">
+            <h4 class="mb-0 fw-bold text-primary">{{ all_users|length }}</h4>
+            <small class="text-muted smaller fw-bold text-uppercase">Total Users</small>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="glass-panel p-4 rounded-5 border-0 shadow-sm bg-white" data-aos="fade-up">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle custom-admin-table">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>User Info</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if all_users %}
+                        {% for user in all_users %}
+                        <tr>
+                            <td class="ps-4 text-muted small">#{{ user.id }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="user-avatar-mini bg-primary-subtle text-primary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+                                        <i class="fas fa-user small"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-0 text-dark">{{ user.full_name }}</h6>
+                                        <small class="text-muted">{{ user.email }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="text-primary fw-bold">@{{ user.username }}</span></td>
+                            <td>
+                                <span class="badge rounded-pill px-3 py-2
+                                    {% if user.role == 'admin' %}bg-primary text-white
+                                    {% else %}bg-light text-dark{% endif %}">
+                                    {{ user.role|capitalize }}
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light rounded-circle me-1" title="Edit Role"><i class="fas fa-user-edit text-muted"></i></button>
+                                <button class="btn btn-sm btn-light rounded-circle" title="Suspend"><i class="fas fa-ban text-danger"></i></button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

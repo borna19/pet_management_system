@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Add New Pet - Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="modern-card p-5 shadow-lg">
+                <div class="text-center mb-4">
+                    <span class="section-tag">Pet Management</span>
+                    <h2 class="serif mt-2">Add New Pet</h2>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="alert alert-{{ category }} rounded-pill px-4">{{ message }}</div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-bold">Pet Name</label>
+                        <input type="text" name="name" id="name" class="form-control rounded-pill px-4 py-2" placeholder="e.g., Buddy" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-bold">Category</label>
+                        <select name="category" id="category" class="form-select rounded-pill px-4 py-2" required>
+                            <option value="">Select Category</option>
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                            <option value="Rabbit">Rabbit</option>
+                            <option value="Bird">Bird</option>
+                            <option value="Fish">Fish</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="age" class="form-label fw-bold">Age</label>
+                        <input type="text" name="age" id="age" class="form-control rounded-pill px-4 py-2" placeholder="e.g., 2 Years, 6 Months" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="breed" class="form-label fw-bold">Breed</label>
+                        <input type="text" name="breed" id="breed" class="form-control rounded-pill px-4 py-2" placeholder="e.g., Golden Retriever, Tabby Cat" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="gender" class="form-label fw-bold">Gender</label>
+                        <select name="gender" id="gender" class="form-select rounded-pill px-4 py-2" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label fw-bold">Location</label>
+                        <input type="text" name="location" id="location" class="form-control rounded-pill px-4 py-2" placeholder="e.g., New York, NY" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="image_url" class="form-label fw-bold">Image URL</label>
+                        <input type="url" name="image_url" id="image_url" class="form-control rounded-pill px-4 py-2" placeholder="e.g., https://example.com/pet.jpg" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-bold">Description</label>
+                        <textarea name="description" id="description" class="form-control rounded-4 px-4 py-2" rows="4" placeholder="A brief description of the pet..."></textarea>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill">Add Pet</button>
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-lg rounded-pill">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

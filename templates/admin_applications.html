@@ -1,0 +1,96 @@
+{% extends 'admin_base.html' %}
+
+{% block admin_content %}
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-5" data-aos="fade-down">
+        <div>
+            <span class="section-tag">Request Management</span>
+            <h1 class="serif display-5">Adoption <span class="italic-orange">Applications</span></h1>
+        </div>
+        <div class="stats-mini d-flex gap-3">
+            <div class="p-3 bg-white rounded-4 shadow-sm border text-center" style="min-width: 100px;">
+                <h4 class="mb-0 fw-bold text-primary">{{ applications|length }}</h4>
+                <small class="text-muted smaller fw-bold text-uppercase">Total</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications Table -->
+    <div class="glass-panel p-4 rounded-5 border-0 shadow-sm overflow-hidden bg-white" data-aos="fade-up">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle custom-admin-table">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Pet Info</th>
+                        <th>Applicant Details</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if applications %}
+                        {% for app in applications %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-3 overflow-hidden me-3 shadow-sm" style="width: 50px; height: 50px;">
+                                        <img src="{{ app.pet_image }}" class="w-100 h-100 object-fit-cover" alt="pet">
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-0 text-dark">{{ app.pet_name }}</h6>
+                                        <small class="text-muted smaller">ID: #{{ app.pet_id }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">{{ app.full_name }}</div>
+                                <small class="text-muted"><i class="fas fa-envelope me-1 text-primary"></i> {{ app.email }}</small><br>
+                                <small class="text-muted"><i class="fas fa-phone me-1 text-primary"></i> {{ app.phone }}</small>
+                            </td>
+                            <td>
+                                <div class="small fw-bold">{{ app.applied_at.strftime('%d %b, %Y') }}</div>
+                                <small class="text-muted smaller">{{ app.applied_at.strftime('%I:%M %p') }}</small>
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill px-3 py-2
+                                    {% if app.status == 'Pending' %}bg-warning-subtle text-warning
+                                    {% elif app.status == 'Approved' %}bg-success-subtle text-success
+                                    {% else %}bg-danger-subtle text-danger{% endif %}">
+                                    {{ app.status }}
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                {% if app.status == 'Pending' %}
+                                    <a href="{{ url_for('approve_application', app_id=app.id) }}" class="btn btn-primary btn-sm rounded-pill px-4 shadow-sm fw-bold">Approve</a>
+                                {% else %}
+                                    <button class="btn btn-light btn-sm rounded-pill px-3 fw-bold" disabled>Completed</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <i class="fas fa-inbox display-4 opacity-25 mb-3 text-muted"></i>
+                                <h5 class="text-muted serif">No applications received yet.</h5>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<style>
+    .custom-admin-table thead th {
+        font-weight: 800; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; color: #adb5bd;
+        padding-top: 20px; padding-bottom: 20px; border-bottom: 2px solid #f8f9fa;
+    }
+    .custom-admin-table tbody td { padding-top: 20px; padding-bottom: 20px; border-color: #fcfcfc; }
+    .custom-admin-table tr:hover { background-color: #fff9f5; }
+    .bg-warning-subtle { background-color: #FFF3CD !important; }
+    .bg-success-subtle { background-color: #D1E7DD !important; }
+    .smaller { font-size: 0.7rem; }
+</style>
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Secure Checkout | Pawly Adoption{% endblock %}
+
+{% block content %}
+<div class="checkout-page py-5 mt-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-down">
+            <span class="section-tag">Final Step</span>
+            <h1 class="serif display-5">Complete <span class="italic-orange">Adoption Payment</span></h1>
+            <p class="text-muted mx-auto" style="max-width: 600px;">Choose your preferred payment method to welcome {{ app.pet_name }} to your home.</p>
+        </div>
+
+        <div class="row g-5">
+            <!-- Left: Payment Options -->
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="glass-panel p-4 p-md-5 rounded-5 border-0 shadow-lg bg-white">
+                    <h4 class="serif mb-4">Choose Payment Method</h4>
+
+                    <!-- Online Payment via Razorpay -->
+                    <div class="payment-option-card p-4 rounded-5 border-2 mb-4 transition-hover active" id="onlineOption">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary-subtle text-primary rounded-circle p-3 me-3">
+                                    <i class="fas fa-bolt fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">Online Payment (Razorpay)</h5>
+                                    <small class="text-muted">Instant confirmation via secure gateway</small>
+                                </div>
+                            </div>
+                            <input type="radio" name="pay_method_radio" value="online" checked class="form-check-input">
+                        </div>
+                        <div class="mt-4" id="razorpayBtnArea">
+                            <button id="rzp-button1" class="btn btn-primary btn-lg rounded-pill w-100 py-3 fw-bold shadow-sm">
+                                <i class="fas fa-shield-alt me-2"></i> Pay ₹150.00 Online
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Offline / Pay on Meeting -->
+                    <div class="payment-option-card p-4 rounded-5 border mb-4 transition-hover" id="offlineOption">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-secondary-subtle text-accent rounded-circle p-3 me-3" style="background:#f8f9fa">
+                                    <i class="fas fa-handshake fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">Pay on Meeting (Cash)</h5>
+                                    <small class="text-muted">Meet the pet first, pay at the shelter</small>
+                                </div>
+                            </div>
+                            <input type="radio" name="pay_method_radio" value="offline" class="form-check-input">
+                        </div>
+                        <div class="mt-4 d-none" id="offlineBtnArea">
+                            <form action="{{ url_for('process_payment', app_id=app.id) }}" method="POST">
+                                <input type="hidden" name="method" value="Cash">
+                                <button type="submit" class="btn btn-outline-primary btn-lg rounded-pill w-100 py-3 fw-bold">
+                                    Confirm & Schedule Meetup
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Summary Sidebar -->
+            <div class="col-lg-5" data-aos="fade-left">
+                <div class="glass-panel p-4 p-md-5 rounded-5 border-0 shadow-sm bg-light-subtle sticky-top" style="top: 120px;">
+                    <h4 class="serif mb-4">Adoption Summary</h4>
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="{{ app.pet_image }}" class="rounded-4 shadow-sm me-3" width="80" height="80" style="object-fit: cover;">
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ app.pet_name }}</h5>
+                            <p class="small text-muted mb-0">{{ app.pet_breed }}</p>
+                        </div>
+                    </div>
+
+                    <div class="price-breakdown mt-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Rescue Fee</span>
+                            <span class="fw-bold">₹150.00</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fs-4">
+                            <span class="serif">Total</span>
+                            <span class="serif fw-bold text-primary">₹150.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Razorpay Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const onlineOption = document.getElementById('onlineOption');
+        const offlineOption = document.getElementById('offlineOption');
+        const rzpBtnArea = document.getElementById('razorpayBtnArea');
+        const offlineBtnArea = document.getElementById('offlineBtnArea');
+        const radios = document.querySelectorAll('input[name="pay_method_radio"]');
+
+        radios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'online') {
+                    onlineOption.classList.add('active', 'border-primary');
+                    offlineOption.classList.remove('active', 'border-primary');
+                    rzpBtnArea.classList.remove('d-none');
+                    offlineBtnArea.classList.add('d-none');
+                } else {
+                    offlineOption.classList.add('active', 'border-primary');
+                    onlineOption.classList.remove('active', 'border-primary');
+                    rzpBtnArea.classList.add('d-none');
+                    offlineBtnArea.classList.remove('d-none');
+                }
+            });
+        });
+
+        // Razorpay Integration
+        {% if razorpay_order_id %}
+        var options = {
+            "key": "{{ razorpay_key_id }}",
+            "amount": "15000",
+            "currency": "INR",
+            "name": "Pawly Adoption",
+            "description": "Adoption fee for {{ app.pet_name }}",
+            "image": "{{ url_for('static', filename='logo.png') }}",
+            "order_id": "{{ razorpay_order_id }}",
+            "handler": function (response){
+                // Success: Redirect to finalize
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = "{{ url_for('process_payment', app_id=app.id) }}";
+                const methodInput = document.createElement('input');
+                methodInput.type = 'hidden';
+                methodInput.name = 'method';
+                methodInput.value = 'Razorpay';
+                form.appendChild(methodInput);
+                document.body.appendChild(form);
+                form.submit();
+            },
+            "prefill": {
+                "name": "{{ app.full_name }}",
+                "email": "{{ app.email }}",
+                "contact": "{{ app.phone }}"
+            },
+            "theme": {
+                "color": "#F28C52"
+            }
+        };
+        var rzp1 = new Razorpay(options);
+        document.getElementById('rzp-button1').onclick = function(e){
+            rzp1.open();
+            e.preventDefault();
+        }
+        {% else %}
+        document.getElementById('rzp-button1').onclick = function(e){
+            alert("Razorpay is currently in mockup mode. Please configure keys in app.py.");
+            // For testing: simulate success
+            window.location.href = "#";
+        }
+        {% endif %}
+    });
+</script>
+
+<style>
+    .payment-option-card { cursor: pointer; transition: 0.3s; background: white; border: 2px solid #eee; }
+    .payment-option-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+    .payment-option-card.active { border-color: var(--primary) !important; background: rgba(242, 140, 82, 0.05) !important; }
+    .ls-1 { letter-spacing: 1px; }
+</style>
+{% endblock %}

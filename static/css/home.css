@@ -1,0 +1,136 @@
+
+:root {
+  --primary: #FF8A65;
+  --accent: #FFD180;
+  --bg: #FFF8F6;
+  --text: #5D4037;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 8%;
+  background: white;
+}
+
+.navbar a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.btn {
+  background: var(--primary);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px 8%;
+  align-items: center;
+}
+
+.hero img {
+  width: 350px;
+}
+
+/* PETS */
+.pets {
+  padding: 50px 8%;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* SEARCH */
+.search {
+  text-align: center;
+  padding: 40px;
+}
+
+/* WHY */
+.why {
+  padding: 40px;
+  text-align: center;
+}
+
+.grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* PROCESS */
+.process {
+  padding: 40px;
+  text-align: center;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px;
+  background: var(--accent);
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  padding: 40px;
+  text-align: center;
+}
+
+/* DONATION */
+.donation {
+  padding: 40px;
+  text-align: center;
+}
+
+/* CTA */
+.cta {
+  padding: 40px;
+  text-align: center;
+  background: var(--primary);
+  color: white;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: white;
+}
+

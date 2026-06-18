@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Pawly{% endblock %}
+
+{% block content %}
+<div class="about-page py-5 mt-5">
+    <!-- Hero Section -->
+    <section class="py-section hero-section-mini text-center bg-soft-orange rounded-5 mx-4 mb-5 shadow-sm">
+        <div class="container" data-aos="fade-down">
+            <span class="section-tag animate__animated animate__fadeInDown">🐾 Our Heart & Soul</span>
+            <h1 class="hero-title serif mb-3">About <span class="italic-orange">Pawly</span></h1>
+            <p class="hero-subtitle mx-auto text-muted fs-5" style="max-width: 700px;">We are a passionate community dedicated to giving every pet a second chance at a loving home. Learn about our journey, our mission, and the values that drive us.</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80" alt="Rescue Story" class="img-fluid rounded-5 shadow-lg">
+                        <div class="story-overlay-card p-4 rounded-4 bg-white shadow-lg d-none d-md-block">
+                            <h5 class="serif text-primary mb-1">5000+</h5>
+                            <p class="small text-muted mb-0">Happy Tails Found Homes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <span class="section-tag">Our Beginnings</span>
+                    <h2 class="serif display-4 mb-4">A Journey of <span class="italic-orange">Unconditional Love</span></h2>
+                    <p class="text-muted fs-5 mb-4">It all started with a single, heartfelt rescue. Witnessing the transformation from fear to boundless joy in a rescued animal ignited a passion that became Pawly.</p>
+                    <p class="text-muted mb-5">We realized there was a critical need to connect loving homes with deserving pets, and to do so with transparency, care, and unwavering dedication. Our platform simplifies adoption while ensuring the safety and well-being of every furry friend.</p>
+
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-circle-small bg-soft-orange text-primary me-3"><i class="fas fa-heart"></i></div>
+                                <span class="fw-bold">Earthy Care</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-circle-small bg-soft-orange text-primary me-3"><i class="fas fa-shield-alt"></i></div>
+                                <span class="fw-bold">Safe Process</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values (Glass Cards) -->
+    <section class="py-section bg-light-brown-subtle">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-tag">Why We Exist</span>
+                <h2 class="serif display-5">Driven by <span class="italic-orange">Purpose</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="glass-panel p-5 h-100 rounded-5 border-0 shadow-sm">
+                        <div class="icon-box-large bg-primary text-white mb-4"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="serif mb-3">Our Mission</h3>
+                        <p class="text-muted">To revolutionize pet adoption by making it safer, faster, and more emotional. We strive to empty shelter cages and fill homes with love, ensuring every pet finds their perfect match.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-panel p-5 h-100 rounded-5 border-0 shadow-sm">
+                        <div class="icon-box-large bg-primary text-white mb-4"><i class="fas fa-eye"></i></div>
+                        <h3 class="serif mb-3">Our Vision</h3>
+                        <p class="text-muted">A world where no pet is left behind. We envision a future where every animal is treated with dignity, respect, and is a cherished member of a loving family.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stats (Orange Banner) -->
+    <section class="container mt-5">
+        <div class="stats-section rounded-5 p-5 bg-primary text-white text-center shadow-lg" data-aos="zoom-in">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <h2 class="fw-bold mb-0">5000+</h2>
+                    <p class="small text-uppercase ls-1 opacity-75">Pets Adopted</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="fw-bold mb-0">120+</h2>
+                    <p class="small text-uppercase ls-1 opacity-75">Partner Shelters</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="fw-bold mb-0">2500+</h2>
+                    <p class="small text-uppercase ls-1 opacity-75">Volunteers</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="fw-bold mb-0">98%</h2>
+                    <p class="small text-uppercase ls-1 opacity-75">Happy Matches</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-section">
+        <div class="container text-center">
+            <span class="section-tag mb-5" data-aos="fade-up">Success Stories</span>
+            <div class="row g-4 justify-content-center">
+                {% for t in testimonials %}
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+                    <div class="testimonial-card-premium p-4 rounded-5 bg-white shadow-sm border-0 h-100 text-start">
+                        <i class="fas fa-quote-left text-primary opacity-25 mb-3 fs-1"></i>
+                        <p class="fst-italic text-muted mb-4">"{{ t.story }}"</p>
+                        <div class="d-flex align-items-center">
+                            <img src="{{ t.avatar }}" class="rounded-circle me-3" width="50" height="50" alt="user">
+                            <div>
+                                <h6 class="fw-bold mb-0">{{ t.name }}</h6>
+                                <small class="text-primary fw-bold">Adopted {{ t.pet_name }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container mb-5 pb-5">
+        <div class="cta-banner rounded-5 p-5 text-center text-white shadow-lg overflow-hidden position-relative">
+            <div class="glow-bg"></div>
+            <h2 class="serif display-4 mb-4">Ready to Write Your Story?</h2>
+            <p class="fs-5 mb-5 opacity-75 mx-auto" style="max-width: 600px;">Join our community of heart-centered animal lovers. Every small action can make a world of difference.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('pet_service') }}" class="btn btn-white btn-lg rounded-pill px-5 py-3 fw-bold shadow">Find a Pet</a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-bold">Contact Us</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    .bg-soft-orange { background-color: rgba(242, 140, 82, 0.08); }
+    .bg-light-brown-subtle { background-color: #F9F7F5; }
+
+    .story-overlay-card {
+        position: absolute; bottom: 30px; right: -20px;
+        width: 200px; border-left: 5px solid var(--primary);
+    }
+
+    .icon-circle-small {
+        width: 40px; height: 40px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+    }
+
+    .icon-box-large {
+        width: 70px; height: 70px; border-radius: 20px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 2rem;
+    }
+
+    .testimonial-card-premium { transition: 0.3s; }
+    .testimonial-card-premium:hover { transform: translateY(-10px); background: var(--bg-warm); }
+
+    .btn-white { background: white; color: var(--primary); border: none; }
+    .btn-white:hover { background: var(--secondary); color: var(--accent); }
+
+    .ls-1 { letter-spacing: 1px; }
+</style>
+{% endblock %}

@@ -1,0 +1,65 @@
+<!-- Footer Section -->
+<footer class="pt-5 pb-3 text-white">
+    <div class="container pt-4">
+        <div class="row g-4">
+            <div class="col-lg-4 mb-4">
+                <a class="navbar-brand d-flex align-items-center fw-bold text-white mb-3" href="{{ url_for('home') }}">
+                    <i class="fas fa-paw me-2 fs-3"></i>
+                    <span>PAWLY</span>
+                </a>
+                <p class="text-secondary pe-lg-5">We are dedicated to bridging the gap between homeless pets and loving families. Join us in our mission to save lives.</p>
+                <div class="mt-4">
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-2 mb-4">
+                <h5 class="fw-bold mb-4">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{{ url_for('home') }}" class="footer-link">Home</a></li>
+                    <li class="mb-2"><a href="{{ url_for('about') }}" class="footer-link">About Us</a></li> {# Link to new About page #}
+                    <li class="mb-2"><a href="{{ url_for('home') }}#pets" class="footer-link">Adopt a Pet</a></li>
+                    <li class="mb-2"><a href="{{ url_for('home') }}#testimonials" class="footer-link">Success Stories</a></li>
+                    <li class="mb-2"><a href="{{ url_for('home') }}#contact" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-3 mb-4">
+                <h5 class="fw-bold mb-4">Contact Info</h5>
+                <ul class="list-unstyled text-secondary">
+                    <li class="mb-3 d-flex">
+                        <i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i>
+                        <span>123 Rescue St, Animal City, AC 54321</span>
+                    </li>
+                    <li class="mb-3 d-flex">
+                        <i class="fas fa-phone-alt text-primary me-3 mt-1"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </li>
+                    <li class="mb-3 d-flex">
+                        <i class="fas fa-envelope text-primary me-3 mt-1"></i>
+                        <span>info@pawly.com</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-3 mb-4">
+                <h5 class="fw-bold mb-4">Newsletter</h5>
+                <p class="text-secondary mb-4">Subscribe to get updates on new pets and events.</p>
+                <form class="input-group mb-3">
+                    <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Email Address">
+                    <button class="btn btn-primary" type="button">Join</button>
+                </form>
+            </div>
+        </div>
+        <hr class="mt-4 border-secondary">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="mb-0 text-secondary">&copy; 2023 Pawly. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                <a href="#" class="text-secondary text-decoration-none small me-3">Privacy Policy</a>
+                <a href="#" class="text-secondary text-decoration-none small">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Partner Shelters - Pawly{% endblock %}
+
+{% block content %}
+<div class="shelters-page py-5 mt-5">
+    <!-- Hero Section -->
+    <section class="py-section hero-section-mini text-center bg-soft-orange rounded-5 mx-4 mb-5">
+        <div class="container" data-aos="fade-down">
+            <span class="section-tag">🐾 Our Hero Partners</span>
+            <h1 class="hero-title serif mb-3">Trusted <span class="italic-orange">Partner Shelters</span></h1>
+            <p class="hero-subtitle mx-auto" style="max-width: 600px;">We collaborate with the most dedicated rescue centers to ensure every pet finds a loving home. Explore our network of verified partners.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Search & Stats Row -->
+        <div class="row g-4 align-items-center mb-5">
+            <div class="col-lg-8" data-aos="fade-right">
+                <div class="glass-panel p-4 rounded-5 shadow-sm border-0">
+                    <div class="row align-items-center">
+                        <div class="col-md-7">
+                            <h4 class="serif mb-1">Find a Shelter Near You</h4>
+                            <p class="text-muted small mb-0">Search through our 100+ verified partner network across the country.</p>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 rounded-start-pill"><i class="fas fa-search text-primary"></i></span>
+                                <input type="text" class="form-control border-start-0 rounded-end-pill" placeholder="City or State...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-left">
+                <div class="stats-card p-4 rounded-5 bg-primary text-white shadow-sm text-center">
+                    <h2 class="serif mb-0"><span class="counter">120</span>+</h2>
+                    <p class="small text-uppercase fw-bold opacity-75 mb-0 ls-1">Active Partners</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shelters Grid -->
+        <div class="row g-4">
+            {% for shelter in shelters %}
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 100 }}">
+                <div class="shelter-card h-100 rounded-5 overflow-hidden shadow-sm bg-white border-0">
+                    <div class="shelter-img-wrapper position-relative">
+                        <img src="{{ shelter.image_url }}" alt="{{ shelter.name }}" class="w-100 shelter-img">
+                        <div class="shelter-rating-badge">
+                            <i class="fas fa-star me-1 text-warning"></i> {{ shelter.rating }}
+                        </div>
+                        <div class="shelter-verify-badge">
+                            <i class="fas fa-check-circle me-1"></i> Verified
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="serif mb-2">{{ shelter.name }}</h4>
+                        <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt me-2 text-primary"></i>{{ shelter.location }}</p>
+
+                        <div class="row g-2 mb-4">
+                            <div class="col-6">
+                                <div class="shelter-stat-mini">
+                                    <small class="text-muted d-block">Adoptions</small>
+                                    <span class="fw-bold">{{ shelter.adoption_count }}+</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="shelter-stat-mini text-end">
+                                    <small class="text-muted d-block">Available Pets</small>
+                                    <span class="fw-bold">25+</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-outline-primary rounded-pill fw-bold py-2">View Profile</a>
+                            <a href="{{ url_for('pet_service') }}?location={{ shelter.location }}" class="btn btn-primary rounded-pill fw-bold py-2 shadow-sm">Browse Their Pets</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Join Network CTA -->
+        <div class="row mt-5 pt-5">
+            <div class="col-12" data-aos="fade-up">
+                <div class="cta-banner rounded-5 p-5 text-center text-white shadow-lg">
+                    <h2 class="serif display-4 mb-3">Own a Rescue Center?</h2>
+                    <p class="fs-5 opacity-75 mb-4 mx-auto" style="max-width: 700px;">Join our verified partner network and help more pets find their forever families through Pawly's innovative platform.</p>
+                    <a href="#" class="btn btn-white btn-lg rounded-pill px-5 py-3 fw-bold shadow">Partner With Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .shelter-img-wrapper { height: 220px; overflow: hidden; }
+    .shelter-img { height: 100%; object-fit: cover; transition: 0.5s; }
+    .shelter-card:hover .shelter-img { transform: scale(1.1); }
+
+    .shelter-rating-badge {
+        position: absolute; top: 15px; right: 15px;
+        background: white; padding: 5px 15px; border-radius: 50px;
+        font-weight: 800; font-size: 0.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .shelter-verify-badge {
+        position: absolute; bottom: 15px; left: 15px;
+        background: var(--primary); color: white; padding: 4px 12px; border-radius: 50px;
+        font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    .shelter-stat-mini { padding: 10px; background: var(--bg-warm); border-radius: 15px; }
+
+    .btn-white { background: white; color: var(--primary); border: none; transition: 0.3s; }
+    .btn-white:hover { background: var(--secondary); color: var(--accent); transform: translateY(-3px); }
+
+    .ls-1 { letter-spacing: 1px; }
+</style>
+{% endblock %}

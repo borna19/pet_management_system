@@ -1,0 +1,138 @@
+{% extends 'admin_base.html' %}
+
+{% block admin_content %}
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+        <div data-aos="fade-right">
+            <h1 class="serif display-6 mb-1">System <span class="italic-orange">Overview</span></h1>
+            <p class="text-muted mb-0">Overview of system analytics and pet statuses.</p>
+        </div>
+        <div data-aos="fade-left">
+            <a href="{{ url_for('add_pet') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm">
+                <i class="fas fa-plus-circle me-2"></i> Add New Pet
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="row g-4 mb-5">
+        <div class="col-xl-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="50">
+            <div class="dashboard-stat-card">
+                <div class="stat-icon-circle bg-soft-orange text-primary"><i class="fas fa-paw"></i></div>
+                <h3>{{ total_pets }}</h3>
+                <p>Total Pets</p>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="100">
+            <div class="dashboard-stat-card">
+                <div class="stat-icon-circle bg-success-subtle text-success"><i class="fas fa-heart"></i></div>
+                <h3>{{ total_adoptions }}</h3>
+                <p>Adoptions</p>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="150">
+            <div class="dashboard-stat-card">
+                <div class="stat-icon-circle bg-info-subtle text-info"><i class="fas fa-users"></i></div>
+                <h3>{{ total_users }}</h3>
+                <p>Users</p>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="dashboard-stat-card">
+                <div class="stat-icon-circle bg-warning-subtle text-warning"><i class="fas fa-coins"></i></div>
+                <h3>${{ total_donations }}</h3>
+                <p>Donations</p>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="250">
+            <div class="dashboard-stat-card border-bottom border-warning border-4">
+                <div class="stat-icon-circle bg-warning-subtle text-warning"><i class="fas fa-hourglass-half"></i></div>
+                <h3>{{ pending_apps }}</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="dashboard-stat-card border-bottom border-success border-4">
+                <div class="stat-icon-circle bg-success-subtle text-success"><i class="fas fa-home"></i></div>
+                <h3>{{ available_pets }}</h3>
+                <p>Available</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Row -->
+    <div class="row g-4">
+        <div class="col-lg-8" data-aos="fade-up">
+            <div class="glass-panel p-4 rounded-5 border-0 shadow-sm bg-white">
+                <h4 class="serif mb-4">Recently Added Pets</h4>
+                <div class="table-responsive">
+                    <table class="table table-borderless align-middle custom-table-admin">
+                        <thead>
+                            <tr class="text-uppercase small fw-bold text-muted border-bottom">
+                                <th class="py-3">Pet Name</th>
+                                <th class="py-3">Category</th>
+                                <th class="py-3 text-center">Status</th>
+                                <th class="py-3 text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pet in recent_pets %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="pet-thumb me-3 rounded-3 overflow-hidden shadow-sm">
+                                            <img src="{{ pet.image_url }}" alt="pet" width="45" height="45" style="object-fit: cover;">
+                                        </div>
+                                        <span class="fw-bold text-dark">{{ pet.name }}</span>
+                                    </div>
+                                </td>
+                                <td>{{ pet.category }}</td>
+                                <td class="text-center">
+                                    <span class="badge rounded-pill px-3 py-2 fw-bold
+                                        {% if pet.status == 'Available' %}bg-success-subtle text-success
+                                        {% elif pet.status == 'Adopted' %}bg-danger-subtle text-danger
+                                        {% else %}bg-warning-subtle text-warning{% endif %}">
+                                        {{ pet.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-icon-only rounded-circle me-1"><i class="fas fa-edit text-primary"></i></button>
+                                    <button class="btn btn-sm btn-icon-only rounded-circle"><i class="fas fa-trash-alt text-danger"></i></button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="p-5 rounded-5 bg-dark text-white shadow-lg h-100 position-relative overflow-hidden">
+                <div class="glow-bg-spot"></div>
+                <div class="position-relative z-2">
+                    <h3 class="serif mb-3">System Report</h3>
+                    <p class="opacity-75 mb-5">Your platform is performing well with an adoption increase of 15% this month.</p>
+                    <button class="btn btn-primary rounded-pill w-100 py-3 fw-bold">Analytics Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<style>
+    .dashboard-stat-card {
+        background: white; padding: 25px; border-radius: 24px; text-align: center;
+        transition: 0.3s ease; height: 100%; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    }
+    .dashboard-stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .stat-icon-circle { width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 12px; }
+
+    .dashboard-stat-card h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0; color: var(--text-primary); }
+    .dashboard-stat-card p { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #999; margin: 0; }
+
+    .btn-icon-only { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; background: #f8f9fa; border: 0; }
+    .bg-dark { background-color: #2D1B18 !important; }
+    .glow-bg-spot { position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: var(--primary); filter: blur(100px); opacity: 0.2; }
+</style>
+{% endblock %}

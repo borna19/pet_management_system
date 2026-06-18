@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}Pawly - Adopt Your Forever Friend{% endblock %}
+
+{% block content %}
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <span class="section-tag animate__animated animate__fadeInDown">🐾 Adopt, Don't Shop</span>
+                    <h1 class="hero-title serif animate__animated animate__fadeInUp">Give a Pet a <br><span class="italic-orange">Forever Home</span> Today</h1>
+                    <p class="hero-subtitle mb-5 animate__animated animate__fadeInUp animate__delay-1s">Every pet deserves a family to love. Discover adorable rescues waiting for their second chance at happiness. Pawly connects heart-centered families with pets ready to fill your life with boundless joy.</p>
+                    <div class="d-flex gap-3 animate__animated animate__fadeInUp animate__delay-1s">
+                        {% if session.get('username') %}
+                            <a href="#pets" class="btn btn-primary btn-lg rounded-pill shadow">Adopt Now</a>
+                        {% else %}
+                            <a href="#" class="btn btn-primary btn-lg rounded-pill shadow" data-bs-toggle="modal" data-bs-target="#signupModal">Join Now</a>
+                        {% endif %}
+                        <a href="{{ url_for('about') }}" class="btn btn-outline-primary btn-lg rounded-pill">Our Mission</a>
+                    </div>
+
+                    <!-- Stats in Hero -->
+                    <div class="row mt-5 pt-4 g-4 animate__animated animate__fadeInUp animate__delay-2s">
+                        <div class="col-4 border-end">
+                            <h4 class="mb-1 serif fw-bold text-dark">5000+</h4>
+                            <p class="text-muted smaller mb-0">Pets Adopted</p>
+                        </div>
+                        <div class="col-4 border-end">
+                            <h4 class="mb-1 serif fw-bold text-dark">120+</h4>
+                            <p class="text-muted smaller mb-0">Shelters</p>
+                        </div>
+                        <div class="col-4">
+                            <h4 class="mb-1 serif fw-bold text-dark">2000+</h4>
+                            <p class="text-muted smaller mb-0">Happy Families</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mt-5 mt-lg-0 position-relative" data-aos="fade-left">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Happy adopted pet and owner" class="img-fluid hero-image shadow-lg">
+
+                        <!-- Floating Mini Cards -->
+                        <div class="floating-card d-none d-md-flex" style="top: 15%; left: -40px;">
+                            <div class="bg-primary-subtle rounded-circle p-2 me-3">❤️</div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">120+ Rescued</h6>
+                                <small class="text-muted">Today's Mission</small>
+                            </div>
+                        </div>
+                        <div class="floating-card d-none d-md-flex" style="bottom: 10%; right: -20px;">
+                            <div class="bg-success-subtle rounded-circle p-2 me-3 text-success">⭐</div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">4.9/5 Rating</h6>
+                                <small class="text-muted">User Trust</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Categories Section -->
+    <section id="categories" class="py-section bg-soft-orange">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-tag">Browse by Category</span>
+                <h2 class="display-4 serif">Who are you looking for?</h2>
+            </div>
+            <div class="row g-4 row-cols-2 row-cols-md-3 row-cols-lg-5" data-aos="fade-up" data-aos-delay="200">
+                {% set cats = [
+                    {'name': 'Dog', 'icon': 'fas fa-dog'},
+                    {'name': 'Cat', 'icon': 'fas fa-cat'},
+                    {'name': 'Rabbit', 'icon': 'fas fa-frog'},
+                    {'name': 'Bird', 'icon': 'fas fa-dove'},
+                    {'name': 'Fish', 'icon': 'fas fa-fish'}
+                ] %}
+                {% for cat in cats %}
+                <div class="col">
+                    <a href="{{ url_for('home', category=cat.name) }}#pets" class="category-card shadow-sm {% if selected_category == cat.name %}active{% endif %}">
+                        <i class="{{ cat.icon }} category-icon mb-3"></i>
+                        <h5 class="category-name">{{ cat.name }}s</h5>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Modern "How it Works" Section -->
+    <section class="py-section bg-white position-relative overflow-hidden">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-tag">Simple Steps</span>
+                <h2 class="display-4 serif">Your Path to <span class="italic-orange">New Love</span></h2>
+            </div>
+
+            <div class="row g-0 justify-content-center mt-5 process-flow-container">
+                <!-- Step 1 -->
+                <div class="col-lg-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="modern-process-card text-center px-4">
+                        <div class="process-image-glow mx-auto mb-4">
+                            <div class="process-number-badge">01</div>
+                            <i class="fas fa-search-paw display-4 text-primary"></i>
+                        </div>
+                        <h4 class="serif mb-3">Search & Discovery</h4>
+                        <p class="text-muted px-lg-3">Explore our high-end gallery of verified pets and filter for your perfect lifestyle match.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="modern-process-card text-center px-4">
+                        <div class="process-image-glow mx-auto mb-4">
+                            <div class="process-number-badge">02</div>
+                            <i class="fas fa-file-contract display-4 text-primary"></i>
+                        </div>
+                        <h4 class="serif mb-3">Seamless Application</h4>
+                        <p class="text-muted px-lg-3">Complete our premium multi-step form online—no bulky paperwork, just a heart-to-heart talk.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-lg-4" data-aos="fade-left" data-aos-delay="300">
+                    <div class="modern-process-card text-center px-4">
+                        <div class="process-image-glow mx-auto mb-4">
+                            <div class="process-number-badge">03</div>
+                            <i class="fas fa-home-heart display-4 text-primary"></i>
+                        </div>
+                        <h4 class="serif mb-3">Welcome Home</h4>
+                        <p class="text-muted px-lg-3">Schedule a meet-up with the shelter, and if the spark is there, start your forever story together.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Featured Pets Section -->
+    <section id="pets" class="py-section bg-soft-orange" style="border-radius: 60px 60px 0 0;">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-5" data-aos="fade-up">
+                <div>
+                    <span class="section-tag">{% if selected_category %}{{ selected_category }}s{% else %}New Arrivals{% endif %}</span>
+                    <h2 class="display-4 serif">Meet our friends</h2>
+                </div>
+                <a href="{{ url_for('pet_service') }}" class="btn btn-outline-primary rounded-pill px-4">View All Pets</a>
+            </div>
+
+            <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+                {% if pets %}
+                    {% for pet in pets %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="pet-card-premium h-100 rounded-5 overflow-hidden bg-white shadow-sm border-0 position-relative">
+                            <div class="pet-image-box" style="height: 250px;">
+                                <img src="{{ pet.image_url }}" alt="{{ pet.name }}" class="w-100 h-100 object-fit-cover">
+                                <div class="pet-overlay-badges">
+                                    <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold shadow-sm">{{ pet.age }}</span>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="serif mb-2">{{ pet.name }}</h3>
+                                <p class="text-muted small mb-4"><i class="fas fa-map-marker-alt me-1 text-primary"></i> {{ pet.location }}</p>
+                                {% if session.get('username') %}
+                                    <a href="{{ url_for('pet_details', pet_id=pet.id) }}" class="btn btn-primary w-100 rounded-pill py-2 shadow-sm">Adopt Me</a>
+                                {% else %}
+                                    <a href="#" class="btn btn-primary w-100 rounded-pill py-2 shadow-sm" data-bs-toggle="modal" data-bs-target="#signupModal">Adopt Me</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 text-center py-5">
+                        <h3 class="text-muted serif">No pets available right now.</h3>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Partner Shelters -->
+    <section class="py-section bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-tag">Our Partners</span>
+                <h2 class="display-4 serif">Trusted Shelter Network</h2>
+            </div>
+            <div class="row g-4">
+                {% for shelter in shelters %}
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 100 }}">
+                    <div class="shelter-card-mini p-3 rounded-5 border bg-light d-flex align-items-center shadow-sm">
+                        <img src="{{ shelter.image_url }}" class="rounded-circle me-3" width="70" height="70" style="object-fit: cover;">
+                        <div>
+                            <h6 class="fw-bold mb-1">{{ shelter.name }}</h6>
+                            <p class="smaller text-muted mb-0">{{ shelter.location }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container py-section">
+        <div class="cta-banner rounded-5 p-5 text-center text-white shadow-lg overflow-hidden position-relative" data-aos="zoom-in">
+            <h2 class="serif display-4 mb-4">Start Your Story Today</h2>
+            <p class="fs-5 mb-5 opacity-75 mx-auto" style="max-width: 700px;">Every adoption saves two lives—the one you take home and the one you make room for in the shelter.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('pet_service') }}" class="btn btn-white btn-lg rounded-pill px-5 shadow">Browse Pets</a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg rounded-pill px-5">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auto Scroll Logic -->
+    {% if auth_trigger == 'login' %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var myModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            myModal.show();
+        });
+    </script>
+    {% elif auth_trigger == 'signup' %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var myModal = new bootstrap.Modal(document.getElementById('signupModal'));
+            myModal.show();
+        });
+    </script>
+    {% endif %}
+{% endblock %}

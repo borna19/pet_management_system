@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Find Your Perfect Companion - Pawly{% endblock %}
+
+{% block content %}
+<div class="pets-service-page py-5 mt-5">
+    <!-- Premium Hero Section -->
+    <section class="py-section hero-section-mini text-center bg-soft-orange rounded-5 mx-4 mb-5 shadow-sm">
+        <div class="container" data-aos="fade-down">
+            <span class="section-tag animate__animated animate__fadeInDown">🐾 Over 5000+ Happy Tails</span>
+            <h1 class="hero-title serif mb-3">Find Your <span class="italic-orange">Perfect Companion</span></h1>
+            <p class="hero-subtitle mx-auto text-muted fs-5" style="max-width: 600px;">Every pet has a unique story and is waiting for a family to share it with. Browse our adorable rescues today.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Search & Advanced Filter Section -->
+        <div class="filter-wrapper p-4 p-md-5 rounded-5 bg-white shadow-lg border-0 mb-5" data-aos="fade-up">
+            <form action="{{ url_for('pet_service') }}" method="GET">
+                <div class="row g-4 align-items-end">
+                    <!-- Search Input -->
+                    <div class="col-lg-4">
+                        <label class="form-label fw-bold small text-uppercase ls-1">Search Pet</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="fas fa-search text-primary"></i></span>
+                            <input type="text" name="search_name" class="form-control bg-light border-0 py-2" placeholder="Name or breed..." value="{{ search_name }}">
+                        </div>
+                    </div>
+                    <!-- Category -->
+                    <div class="col-md-6 col-lg-2">
+                        <label class="form-label fw-bold small text-uppercase ls-1">Category</label>
+                        <select name="category" class="form-select bg-light border-0 py-2">
+                            <option value="">All Types</option>
+                            {% for cat in ['Dog', 'Cat', 'Rabbit', 'Bird', 'Fish'] %}
+                                <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}s</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <!-- Gender -->
+                    <div class="col-md-3 col-lg-2">
+                        <label class="form-label fw-bold small text-uppercase ls-1">Gender</label>
+                        <select name="gender" class="form-select bg-light border-0 py-2">
+                            <option value="">Any</option>
+                            <option value="Male" {% if gender_filter == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if gender_filter == 'Female' %}selected{% endif %}>Female</option>
+                        </select>
+                    </div>
+                    <!-- Location -->
+                    <div class="col-md-3 col-lg-2">
+                        <label class="form-label fw-bold small text-uppercase ls-1">Location</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="fas fa-map-marker-alt text-primary"></i></span>
+                            <input type="text" name="location" class="form-control bg-light border-0 py-2" placeholder="City..." value="{{ location_filter }}">
+                        </div>
+                    </div>
+                    <!-- Search Button -->
+                    <div class="col-lg-2">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill w-100 py-2 fw-bold shadow-sm">
+                            Find Now
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Quick Category Nav -->
+        <div class="category-nav-scroll mb-5" data-aos="fade-up">
+            <a href="{{ url_for('pet_service') }}" class="category-pill {% if not selected_category %}active{% endif %}">
+                <i class="fas fa-th-large me-2"></i> All Friends
+            </a>
+            {% for cat in ['Dog', 'Cat', 'Rabbit', 'Bird', 'Fish'] %}
+            <a href="{{ url_for('pet_service', category=cat) }}" class="category-pill {% if selected_category == cat %}active{% endif %}">
+                <i class="fas fa-{% if cat == 'Dog' %}dog{% elif cat == 'Cat' %}cat{% elif cat == 'Rabbit' %}frog{% elif cat == 'Bird' %}dove{% else %}fish{% endif %} me-2"></i> {{ cat }}s
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Pets Grid -->
+        <div class="row g-4 g-lg-5">
+            {% if pets %}
+                {% for pet in pets %}
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 50 }}">
+                    <div class="pet-card-premium h-100 rounded-5 overflow-hidden bg-white shadow-sm border-0 position-relative">
+                        <div class="pet-image-box">
+                            <img src="{{ pet.image_url }}" alt="{{ pet.name }}" class="w-100 h-100 object-fit-cover">
+                            <div class="pet-overlay-badges d-flex flex-column gap-2">
+                                <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold shadow-sm">
+                                    <i class="fas fa-paw me-1"></i> {{ pet.breed }}
+                                </span>
+                                <span class="badge bg-primary text-white rounded-pill px-3 py-2 fw-bold shadow-sm">
+                                    <i class="fas fa-clock me-1"></i> {{ pet.age }}
+                                </span>
+                            </div>
+                            <div class="wishlist-btn-premium">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="serif mb-0 text-dark">{{ pet.name }}</h3>
+                                <span class="text-primary fw-bold">₹150</span>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-4 text-muted small">
+                                <span><i class="fas fa-venus-mars me-1 text-primary"></i> {{ pet.gender }}</span>
+                                <span><i class="fas fa-map-marker-alt me-1 text-primary"></i> {{ pet.location }}</span>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                {% if session.get('username') %}
+                                    <a href="{{ url_for('pet_details', pet_id=pet.id) }}" class="btn btn-outline-primary rounded-pill py-2 fw-bold">View Details</a>
+                                    <a href="{{ url_for('adoption_journey', pet_id=pet.id) }}" class="btn btn-primary rounded-pill py-2 fw-bold shadow-sm">Adopt Me Now</a>
+                                {% else %}
+                                    <a href="#" class="btn btn-outline-primary rounded-pill py-2 fw-bold" data-bs-toggle="modal" data-bs-target="#signupModal">View Details</a>
+                                    <a href="#" class="btn btn-primary rounded-pill py-2 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#signupModal">Adopt Me Now</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <!-- Empty State -->
+                <div class="col-12 text-center py-5">
+                    <div class="empty-state-card p-5 rounded-5 bg-white shadow-sm">
+                        <i class="fas fa-search display-1 text-muted opacity-25 mb-4"></i>
+                        <h3 class="serif mb-2">No matching tails found</h3>
+                        <p class="text-muted mb-4">Try adjusting your filters or browsing all categories.</p>
+                        <a href="{{ url_for('pet_service') }}" class="btn btn-primary rounded-pill px-5 py-3">Reset All Filters</a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Pagination / Load More -->
+        {% if pets|length >= 6 %}
+        <div class="text-center mt-5 pt-4">
+            <button class="btn btn-outline-primary rounded-pill px-5 py-3 fw-bold shadow-sm transition-hover">
+                <i class="fas fa-sync-alt me-2"></i> Discover More Pets
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Quick Help Banner -->
+    <section class="container mt-5 pt-5">
+        <div class="help-banner p-5 rounded-5 bg-primary text-white text-center shadow-lg position-relative overflow-hidden">
+            <div class="glow-bg"></div>
+            <h2 class="serif display-5 mb-3">Need Help Choosing?</h2>
+            <p class="fs-5 opacity-75 mb-4 mx-auto" style="max-width: 600px;">Our matching experts are available 24/7 to help you find the perfect pet for your lifestyle.</p>
+            <a href="{{ url_for('contact') }}" class="btn btn-white btn-lg rounded-pill px-5 py-3 fw-bold shadow">Chat With An Expert</a>
+        </div>
+    </section>
+</div>
+
+<style>
+    .ls-1 { letter-spacing: 1px; }
+    .bg-soft-orange { background-color: rgba(242, 140, 82, 0.08); }
+
+    /* Premium Pet Card */
+    .pet-card-premium { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .pet-card-premium:hover { transform: translateY(-15px); shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+    .pet-image-box { height: 280px; position: relative; overflow: hidden; }
+    .pet-overlay-badges { position: absolute; top: 20px; left: 20px; z-index: 2; }
+    .wishlist-btn-premium {
+        position: absolute; top: 20px; right: 20px; width: 45px; height: 45px;
+        background: white; border-radius: 50%; display: flex; align-items: center;
+        justify-content: center; color: var(--primary); cursor: pointer; transition: 0.3s;
+    }
+    .wishlist-btn-premium:hover { background: var(--primary); color: white; }
+
+    /* Category Nav */
+    .category-nav-scroll { display: flex; gap: 15px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+    .category-pill {
+        padding: 12px 30px; background: white; border-radius: 50px; text-decoration: none;
+        color: var(--text-primary); font-weight: 700; white-space: nowrap; shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: 0.3s; border: 1px solid transparent;
+    }
+    .category-pill:hover, .category-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .btn-white { background: white; color: var(--primary); border: none; transition: 0.3s; }
+    .btn-white:hover { transform: scale(1.05); background: var(--secondary); color: var(--accent); }
+</style>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Application Received - Pawly{% endblock %}
+
+{% block content %}
+<div class="success-page py-5 mt-5">
+    <div class="container text-center">
+        <!-- Celebration Header -->
+        <div class="celebration-wrapper mb-5" data-aos="zoom-in">
+            <div class="confetti-container">
+                <i class="fas fa-heart text-primary floating-heart h1"></i>
+            </div>
+            <div class="success-icon-circle mx-auto mb-4">
+                <i class="fas fa-check text-white display-4"></i>
+            </div>
+            <h1 class="display-3 serif mb-3">Application <span class="italic-orange">Received!</span></h1>
+            <p class="hero-subtitle mx-auto fs-5" style="max-width: 600px;">
+                Thank you for opening your heart to <strong>{{ pet_name }}</strong>. We've received your application and our team is already doing a happy dance!
+            </p>
+        </div>
+
+        <!-- Application Reference -->
+        <div class="application-id-box p-3 rounded-4 bg-soft-orange d-inline-block mb-5 shadow-sm">
+            <span class="text-muted small text-uppercase fw-bold ls-1 me-2">Reference ID:</span>
+            <span class="fw-bold text-dark">#PAW-{{ application_id }}</span>
+        </div>
+
+        <!-- Timer / Redirect Info (Added) -->
+        <div class="redirect-info mb-5">
+            <p class="text-muted">Redirecting you to your dashboard to track progress in <span id="countdown" class="fw-bold text-primary">5</span> seconds...</p>
+            <div class="progress mx-auto" style="height: 4px; max-width: 300px;">
+                <div class="progress-bar" id="redirectProgress" role="progressbar" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-2">
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm py-3 fw-bold">
+                Go to Dashboard Now
+            </a>
+            <a href="{{ url_for('home') }}" class="btn btn-outline-secondary rounded-pill px-5 py-3 fw-bold">
+                Return Home
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        let timeLeft = 5;
+        const countdownEl = document.getElementById('countdown');
+        const progressEl = document.getElementById('redirectProgress');
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            countdownEl.innerText = timeLeft;
+
+            // Calculate progress
+            let progress = ((5 - timeLeft) / 5) * 100;
+            progressEl.style.width = progress + '%';
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                window.location.href = "{{ url_for('user_dashboard') }}";
+            }
+        }, 1000);
+    });
+</script>
+
+<style>
+    .success-icon-circle {
+        width: 100px;
+        height: 100px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(242, 140, 82, 0.4);
+        animation: pulseSuccess 2s infinite;
+    }
+
+    .floating-heart {
+        animation: floatHeart 3s ease-in-out infinite;
+        display: inline-block;
+    }
+
+    @keyframes pulseSuccess {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(242, 140, 82, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(242, 140, 82, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(242, 140, 82, 0); }
+    }
+
+    @keyframes floatHeart {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-20px) rotate(15deg); }
+    }
+
+    .bg-soft-orange { background-color: rgba(242, 140, 82, 0.1); }
+    .ls-1 { letter-spacing: 1px; }
+</style>
+{% endblock %}

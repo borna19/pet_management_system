@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Pawly{% endblock %}
+
+{% block content %}
+<div class="contact-page py-5 mt-5">
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="text-center mb-5" data-aos="fade-down">
+            <span class="section-tag animate__animated animate__fadeInDown">🐾 We're Here to Help</span>
+            <h1 class="hero-title serif mb-3">Get in <span class="italic-orange">Touch</span></h1>
+            <p class="hero-subtitle mx-auto" style="max-width: 600px;">Have questions about adoption or volunteering? Our team is always ready to assist you in your journey to save lives.</p>
+        </div>
+
+        <div class="row g-5 align-items-stretch">
+            <!-- Contact Info Cards -->
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="contact-info-wrapper h-100 d-flex flex-column gap-4">
+                    <div class="info-card p-4 rounded-5 shadow-sm bg-white border-0">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Our Location</h6>
+                                <p class="text-muted small mb-0">Newtown, Kolkata, West Bengal</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card p-4 rounded-5 shadow-sm bg-white border-0">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Call Us</h6>
+                                <p class="text-muted small mb-0">+91 98765 43210</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card p-4 rounded-5 shadow-sm bg-white border-0">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Email Us</h6>
+                                <p class="text-muted small mb-0">hello@pawly.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Connect -->
+                    <div class="social-connect p-5 rounded-5 bg-primary text-white text-center mt-auto">
+                        <h4 class="serif mb-3">Follow the Tails</h4>
+                        <p class="small opacity-75 mb-4">Stay updated with our latest rescues and success stories.</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="social-icon-btn"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon-btn"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon-btn"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="contact-form-card p-4 p-md-5 rounded-5 bg-white shadow-lg border-0">
+                    <h3 class="serif mb-4">Send us a Message</h3>
+                    <form action="#" method="POST">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase ls-1">Full Name</label>
+                                <input type="text" class="form-control rounded-pill px-4 py-3 bg-light border-0" placeholder="Your name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase ls-1">Email Address</label>
+                                <input type="email" class="form-control rounded-pill px-4 py-3 bg-light border-0" placeholder="name@example.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-uppercase ls-1">Subject</label>
+                                <select class="form-select rounded-pill px-4 py-3 bg-light border-0">
+                                    <option selected disabled>Choose a topic</option>
+                                    <option>General Inquiry</option>
+                                    <option>Adoption Process</option>
+                                    <option>Volunteering</option>
+                                    <option>Donations</option>
+                                    <option>Report a Concern</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-uppercase ls-1">Your Message</label>
+                                <textarea class="form-control rounded-4 px-4 py-3 bg-light border-0" rows="5" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100 py-3 fw-bold shadow-sm">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Map Section -->
+        <div class="row mt-5 pt-4">
+            <div class="col-12" data-aos="zoom-in">
+                <div class="map-container rounded-5 overflow-hidden shadow-lg border-0" style="height: 450px; position: relative;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58940.984729411524!2d88.45160112512876!3d22.5861506971464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275350398a5b9%3A0x75e165b244323425!2sNewtown%2C%20Kolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1778427220903!5m2!1sen!2sin"
+                        width="100%"
+                        height="100%"
+                        style="border:0; filter: grayscale(0.2) contrast(1.1);"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>c
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-box {
+        width: 50px; height: 50px; background: var(--secondary);
+        color: var(--primary); border-radius: 15px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .social-icon-btn {
+        width: 45px; height: 45px; background: rgba(255,255,255,0.2);
+        color: white; border-radius: 50%; display: flex;
+        align-items: center; justify-content: center; text-decoration: none;
+        transition: 0.3s;
+    }
+    .social-icon-btn:hover { background: white; color: var(--primary); transform: translateY(-3px); }
+
+    .form-control:focus, .form-select:focus {
+        background-color: white !important;
+        box-shadow: 0 0 0 0.25rem rgba(242, 140, 82, 0.15);
+        border: 1px solid var(--primary) !important;
+    }
+
+    .ls-1 { letter-spacing: 1px; }
+
+    .map-container iframe {
+        width: 100%;
+        height: 100%;
+    }
+</style>
+{% endblock %}
